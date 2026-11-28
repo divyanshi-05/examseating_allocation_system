@@ -1,3 +1,4 @@
+from app.routes.student import router as student_router
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 from app.database import engine
@@ -7,7 +8,7 @@ app = FastAPI(
     description="Backend API for examination management",
     version="1.0.0"
 )
-
+app.include_router(student_router)
 
 @app.get("/")
 def home():
