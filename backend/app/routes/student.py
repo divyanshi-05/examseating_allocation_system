@@ -1,10 +1,11 @@
-from fastapi import HTTPException
+from fastapi import File, HTTPException, UploadFile
 from sqlalchemy.exc import IntegrityError
 from app.schemas.student import StudentCreate
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.services.student_import import MAX_BYTES, import_students
 from app.models.student import Student
 from app.models.department import Department
 
@@ -83,6 +84,11 @@ def create_student(
         "student_id": new_student.id,
         "enrollment_no": new_student.enrollment_no
     }
+@router.post("/import", status_code=201)
+def upload_students(file: UploadFile = File(...), db: Session = Depends(get_db)):
+    return import_students(db, file.filename, file.file.read(MAX_BYTES + 1))
+
+
 @router.get("/{student_id}")
 def get_student(
     student_id: int,
