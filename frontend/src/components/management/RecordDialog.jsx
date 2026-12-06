@@ -33,7 +33,7 @@ export default function RecordDialog({ config, action, lookups, onClose, onSaved
     try {
       if (deleting) await api.remove(record.id)
       else {
-        const data = payload(new FormData(event.currentTarget))
+        const data = payload(new FormData(event.currentTarget), record)
         if (editing) await api.update(record.id, data)
         else await api.create(data)
       }

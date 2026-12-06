@@ -13,7 +13,9 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
   const registrations = matchPath('/examinations/:examId/registrations', pathname)
-  const title = registrations ? 'Exam registrations' : navigation.find(({ path }) => path === pathname)?.title ?? 'Page not found'
+  const roomSeats = matchPath('/rooms/:roomId/seats', pathname)
+  const detailTitle = registrations ? 'Exam registrations' : roomSeats ? 'Room seats' : null
+  const title = detailTitle ?? navigation.find(({ path }) => path === pathname)?.title ?? 'Page not found'
 
   async function signOut() {
     setSigningOut(true)
