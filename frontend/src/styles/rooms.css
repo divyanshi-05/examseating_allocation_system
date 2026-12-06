@@ -1,0 +1,18 @@
+.room-back { text-decoration: none; }
+.seat-overview, .seat-progress-panel { padding: 1rem; }
+.seat-overview { display: grid; gap: .9rem; }
+.seat-metrics { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin: 0; }
+.seat-metrics dt { font-size: .85rem; color: var(--muted); }
+.seat-metrics dd { margin: .15rem 0 0; font-size: 1.35rem; font-weight: 700; }
+.room-progress { display: grid; gap: .25rem; width: min(100%, 28rem); font-size: .9rem; }
+.room-progress progress, .seat-progress-panel progress { width: 100%; accent-color: var(--blue); }
+.seat-progress-panel progress { max-width: 28rem; margin-top: .4rem; }
+.seat-progress-panel ul { margin-bottom: 0; padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+.seat-search { padding: 0; }
+.seat-grid, .seat-labels { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.seat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); }
+.seat-labels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 70px), 1fr)); margin: .35rem 0; }
+.seat-grid li, .seat-labels li { min-width: 0; background: #f4f6fa; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.seat-grid li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: .15rem .25rem .15rem .6rem; }
+.seat-labels li { padding: .35rem; text-align: center; }
+.seat-preview-heading { margin: 0; font-size: .92rem; }
