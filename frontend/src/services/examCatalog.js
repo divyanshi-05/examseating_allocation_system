@@ -1,6 +1,6 @@
 import api from './api.js'
 
-function resource(path) {
+export function resource(path) {
   return {
     list: (signal) => api.get(`${path}/`, { signal }),
     read: (id, signal) => api.get(`${path}/${id}`, { signal }),
