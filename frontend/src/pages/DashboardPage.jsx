@@ -102,11 +102,11 @@ function QuickActions() {
       <h2 id="quick-actions-title">Quick actions</h2>
       <div className="dashboard-actions">
         {quickActions.map(([path, label]) => {
-          const { icon: Icon } = navigation.find((item) => item.path === path)
+          const { icon: Icon, available } = navigation.find((item) => item.path === path)
           return (
             <Link to={path} className="dashboard-panel dashboard-action" key={path}>
               <Icon size={18} aria-hidden="true" />
-              <span>{label}<small>Planned</small></span>
+              <span>{label}<small>{available ? 'Available' : 'Planned'}</small></span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           )

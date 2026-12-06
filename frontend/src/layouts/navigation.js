@@ -5,7 +5,7 @@ import {
 
 export const navigation = [
   { path: '/', title: 'Dashboard', icon: LayoutDashboard },
-  { path: '/students', title: 'Students', icon: Users, description: 'Manage the student directory and import CSV or XLSX records.' },
+  { path: '/students', title: 'Students', available: true, icon: Users, description: 'Manage the student directory and import CSV or XLSX records.' },
   { path: '/subjects', title: 'Subjects', icon: BookOpen, description: 'Manage subject codes and names for exam scheduling.' },
   { path: '/exam-sessions', title: 'Exam Sessions', icon: CalendarDays, description: 'Set the time windows shared by simultaneous exams.' },
   { path: '/examinations', title: 'Examinations', icon: ClipboardList, description: 'Schedule subjects and register students for exams.' },
