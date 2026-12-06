@@ -1,0 +1,100 @@
+.students-page { display: grid; gap: 1rem; margin-top: .65rem; }
+.student-toolbar, .student-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.student-actions, .student-row-actions, .student-dialog-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.student-primary, .student-dialog-actions .primary-button {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+}
+.student-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.student-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: .75rem;
+  padding: 1rem;
+}
+.student-filters label, .student-form-grid label, .student-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: .4rem;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.student-filters input, .student-filters select, .student-pagination select,
+.student-form-grid input, .student-form-grid select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: .55rem .65rem;
+  border: 1px solid #bdc9dc;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.student-count { padding: 0 1rem .65rem; font-size: .87rem; }
+.student-table-scroll { overflow-x: auto; }
+.student-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: .87rem; }
+.student-table th, .student-table td { padding: .52rem .65rem; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.student-table thead { background: #f4f6fa; color: var(--muted); }
+.student-table thead button { display: inline-flex; align-items: center; gap: .4rem; text-align: left; color: inherit; background: transparent; border: 0; padding: .25rem 0; font-weight: 650; }
+.student-table thead button svg { flex: none; }
+.student-row-actions { flex-wrap: nowrap; gap: .15rem; }
+.student-row-actions .icon-button { width: 36px; height: 36px; }
+.student-pagination { padding: .85rem 1rem; font-size: .87rem; }
+.student-pagination label { display: flex; align-items: center; gap: .5rem; }
+.student-pagination select { width: auto; }
+.student-empty, .student-loading { padding: 1rem; color: var(--muted); }
+.student-loading { display: grid; gap: .7rem; }
+.student-loading span { height: 2rem; border-radius: 6px; background: #e9eef6; }
+.student-success { padding: .75rem; border-radius: 8px; background: #e4f4eb; color: #215638; }
+.student-dialog {
+  width: min(620px, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: inherit;
+  background: white;
+}
+.student-dialog::backdrop { background: #101d3688; }
+.student-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .65rem 1rem; border-bottom: 1px solid var(--line); }
+.student-dialog-body { display: grid; gap: .85rem; padding: 1rem; }
+.student-form-grid {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.student-dialog-actions { justify-content: flex-end; }
+.student-danger { min-height: 40px; padding: .5rem .75rem; border: 1px solid #9b3029; border-radius: 8px; font-weight: 650; color: white; background: #9b3029; }
+.student-import-instructions { display: grid; gap: .55rem; font-size: .88rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.import-template { width: fit-content; text-decoration: none; }
+.student-dropzone { display: grid; justify-items: center; gap: .55rem; padding: .9rem; text-align: center; background: #f4f7fc; border: 1px dashed #829dca; border-radius: 9px; color: var(--blue); }
+.student-selected-file { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; overflow-wrap: anywhere; }
+.student-selected-file > span { flex: 1; min-width: 0; }
+@media (max-width: 960px) {
+  .student-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .student-filters, .student-form-grid { grid-template-columns: 1fr; }
+}
