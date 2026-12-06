@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { LogOut, PanelLeft, ShieldCheck } from 'lucide-react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { matchPath, NavLink, Outlet, useLocation } from 'react-router-dom'
 import Brand from '../components/Brand.jsx'
 import useAuth from '../hooks/useAuth.js'
 import { projectName } from '../assets/project.js'
@@ -12,7 +12,8 @@ export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
-  const title = navigation.find(({ path }) => path === pathname)?.title ?? 'Page not found'
+  const registrations = matchPath('/examinations/:examId/registrations', pathname)
+  const title = registrations ? 'Exam registrations' : navigation.find(({ path }) => path === pathname)?.title ?? 'Page not found'
 
   async function signOut() {
     setSigningOut(true)

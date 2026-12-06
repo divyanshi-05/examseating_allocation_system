@@ -1,3 +1,5 @@
+import { formatExamDate, formatExamTime } from './dashboard.js'
+
 const kolkata = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Kolkata',
   year: 'numeric', month: '2-digit', day: '2-digit',
@@ -40,4 +42,13 @@ export function sessionDuration({ starts_at, ends_at }) {
   const minutes = Math.floor(seconds / 60) % 60
   const remaining = seconds % 60
   return [hours && `${hours} h`, minutes && `${minutes} min`, remaining && `${remaining} sec`].filter(Boolean).join(' ') || '0 sec'
+}
+
+export function formatSessionWindow(session) {
+  const start = Date.parse(session.starts_at)
+  const end = Date.parse(session.ends_at)
+  const startDate = formatExamDate(start)
+  const endDate = formatExamDate(end)
+  const endLabel = startDate === endDate ? formatExamTime(end) : `${endDate}, ${formatExamTime(end)}`
+  return `${startDate}, ${formatExamTime(start)} – ${endLabel} IST`
 }

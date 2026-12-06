@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import Dialog from '../students/StudentDialog.jsx'
 import Errors from '../students/StudentErrors.jsx'
 
-export default function RecordDialog({ config, action, onClose, onSaved }) {
-  const { api, noun, fields, payload, identify } = config
+export default function RecordDialog({ config, action, lookups, onClose, onSaved }) {
+  const { api, noun, fields, payload, identify, FormFields, addLabel } = config
   const { type, record } = action
   const editing = type === 'edit'
   const deleting = type === 'delete'
@@ -39,7 +39,8 @@ export default function RecordDialog({ config, action, onClose, onSaved }) {
       }
       onSaved(`${noun} ${deleting ? 'deleted' : editing ? 'updated' : 'added'}.`)
     } catch (failure) {
-      if (!deleting && failure.status === 409 && config.saveConflictHint) {
+      if (!deleting && failure.status === 409 && config.saveConflictHint &&
+          (!config.saveConflictMessage || failure.message === config.saveConflictMessage)) {
         setError(new Error(`${failure.message}. ${config.saveConflictHint}`))
       } else {
         setError(failure)
@@ -50,7 +51,7 @@ export default function RecordDialog({ config, action, onClose, onSaved }) {
     }
   }
 
-  const title = `${deleting ? 'Delete' : editing ? 'Edit' : 'Add'} ${noun.toLowerCase()}`
+  const title = !editing && !deleting && addLabel ? addLabel : `${deleting ? 'Delete' : editing ? 'Edit' : 'Add'} ${noun.toLowerCase()}`
   return (
     <Dialog title={title} pending={pending} onClose={onClose}>
       {editing && !detail ? (
@@ -66,7 +67,7 @@ export default function RecordDialog({ config, action, onClose, onSaved }) {
           <Errors error={error} />
           {deleting ? <p>Delete <strong>{identify(record)}</strong>?</p> : (
             <fieldset className="student-form-grid" disabled={pending}>
-              {fields.map(({ key, label, format, ...attributes }) => (
+              {FormFields ? <FormFields detail={detail} lookups={lookups} /> : fields.map(({ key, label, format, ...attributes }) => (
                 <label key={key}>{label}<input {...attributes} name={key} required
                   defaultValue={detail ? format?.(detail[key]) ?? detail[key] : undefined} /></label>
               ))}

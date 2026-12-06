@@ -5,8 +5,8 @@ import RecordDialog from './RecordDialog.jsx'
 import '../../styles/students.css'
 import '../../styles/management.css'
 
-export default function ManagementPage({ config, matches, filterKey, filters, now }) {
-  const { api, noun, columns, identify, defaultSort, description } = config
+export default function ManagementPage({ config, matches, filterKey, filters, now, lookups }) {
+  const { api, noun, columns, identify, defaultSort, description, addLabel, addDisabled, editDisabled, RowActions } = config
   const [version, setVersion] = useState(0)
   const [result, setResult] = useState(null)
   const [sort, setSort] = useState({ key: defaultSort, direction: 'ascending' })
@@ -44,8 +44,8 @@ export default function ManagementPage({ config, matches, filterKey, filters, no
           <button type="button" className="secondary-button" onClick={refresh} disabled={loading}>
             <RefreshCw size={16} aria-hidden="true" className={loading ? 'spin' : undefined} /> Refresh
           </button>
-          <button type="button" className="primary-button student-primary" onClick={() => open('add')}>
-            <Plus size={17} aria-hidden="true" /> Add {noun.toLowerCase()}
+          <button type="button" className="primary-button student-primary" disabled={addDisabled} onClick={() => open('add')}>
+            <Plus size={17} aria-hidden="true" /> {addLabel ?? `Add ${noun.toLowerCase()}`}
           </button>
         </div>
       </div>
@@ -82,7 +82,8 @@ export default function ManagementPage({ config, matches, filterKey, filters, no
                       return <Cell key={key} scope={index === 0 ? 'row' : undefined}>{render ? render(record, now) : record[key]}</Cell>
                     })}
                     <td><div className="student-row-actions">
-                      <button type="button" className="icon-button" aria-label={`Edit ${identify(record)}`} onClick={() => open('edit', record)}><Pencil size={16} aria-hidden="true" /></button>
+                      {RowActions && <RowActions record={record} />}
+                      <button type="button" className="icon-button" disabled={editDisabled} aria-label={`Edit ${identify(record)}`} onClick={() => open('edit', record)}><Pencil size={16} aria-hidden="true" /></button>
                       <button type="button" className="icon-button" aria-label={`Delete ${identify(record)}`} onClick={() => open('delete', record)}><Trash2 size={16} aria-hidden="true" /></button>
                     </div></td>
                   </tr>
@@ -104,7 +105,7 @@ export default function ManagementPage({ config, matches, filterKey, filters, no
           </div>
         </div>
       </section>
-      {action && <RecordDialog config={config} action={action} onClose={() => setAction(null)} onSaved={(message) => {
+      {action && <RecordDialog config={config} action={action} lookups={lookups} onClose={() => setAction(null)} onSaved={(message) => {
         setAction(null)
         setNotice(message)
         refresh()

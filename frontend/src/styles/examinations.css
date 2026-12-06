@@ -1,0 +1,14 @@
+.exam-filter-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  align-items: end;
+  gap: .65rem;
+}
+.exam-session-preview { grid-column: 1 / -1; }
+.exam-lookup-message { display: grid; justify-items: start; gap: .5rem; margin-top: .75rem; }
+.exam-back { text-decoration: none; }
+.registration-heading, .registration-controls, .registration-result { padding: 1rem; }
+.registration-check { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.registration-result ul { margin-bottom: 0; padding-left: 1.25rem; }
+.registration-result progress { width: min(100%, 24rem); margin-top: .5rem; }
